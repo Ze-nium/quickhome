@@ -9,8 +9,10 @@ import qs.Auxiliary
 import qs.Lockscreen
 
 ShellRoot {
+    readonly property var notifServer: NotificationCenter
     Bar {}
     Dashboard {}
+    NotificationWindow {}
     LockSurface {
         id: locker
     }
