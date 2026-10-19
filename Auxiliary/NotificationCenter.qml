@@ -4,18 +4,22 @@ import Quickshell.Services.Notifications
 import QtQuick
 
 Singleton {
-    property string notifTitle: "Empty"
-    property string notifTxtBody: "Empty"
-    property Notification notifObject
+    id: notifSingleton
+    // property string notifTitle: "Empty"
+    // property string notifTxtBody: "Empty"
+    // property Notification notifObject
+    signal notifReceived(notifTitle: string, notifTxtBody: string, notifObject: Notification)
     NotificationServer {
         id: notifServer
         persistenceSupported: true
         onNotification: incomingNotif => {
             console.log("We received a notification!");
-            NotificationCenter.notifTitle = incomingNotif.appName;
-            NotificationCenter.notifTxtBody = incomingNotif.body;
             incomingNotif.tracked = true;
-            NotificationCenter.notifObject = incomingNotif;
+            notifSingleton.notifReceived(incomingNotif.appName, incomingNotif.body, incomingNotif);
+        // NotificationCenter.notifTitle = incomingNotif.appName;
+        // NotificationCenter.notifTxtBody = incomingNotif.body;
+        // NotificationCenter.notifReceived = true;
+        // NotificationCenter.notifObject = incomingNotif;
         }
     }
 }
