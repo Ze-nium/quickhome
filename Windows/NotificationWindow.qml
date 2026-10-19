@@ -61,7 +61,7 @@ PanelWindow {
                             }
                         }
                         OpacityAnimator {
-                            target: bgRect
+                            target: wrapperItem
                             from: 0
                             to: 1
                             duration: 500
@@ -80,7 +80,9 @@ PanelWindow {
                         }
                         ScriptAction {
                             script: {
-                                PanelWindow.visible = false;
+                                notificationWindow.visible = false;
+                                bgRect.state = "IDLE";
+                                console.log("Going to IDLE state");
                             }
                         }
                     }
