@@ -1,5 +1,8 @@
 import Quickshell
 import QtQuick
+import qs.Auxiliary
+import Quickshell.Widgets
+import QtQuick.Controls
 
 PanelWindow {
     id: notificationWindow
@@ -17,6 +20,7 @@ PanelWindow {
     implicitWidth: 350
     // Background Rectangle
     Rectangle {
+        id: bgRect
         color: "#1B1B1B"
         anchors {
             fill: parent
@@ -25,8 +29,19 @@ PanelWindow {
         radius: 15
     }
 
+    MouseArea {
+        anchors {
+            centerIn: parent
+            fill: parent
+        }
+        onClicked: {
+            NotificationCenter.notifObject.dismiss();
+        }
+    }
+
     // Bounding rectangle for the text
     Rectangle {
+        id: boundingRect
         color: Qt.rgba(1, 1, 1, 0)
         implicitWidth: parent.width - 100
         implicitHeight: parent.height
@@ -36,6 +51,7 @@ PanelWindow {
             leftMargin: 10
         }
 
+        // Notification Title
         Text {
             anchors {
                 left: parent.left
@@ -44,21 +60,24 @@ PanelWindow {
             }
 
             color: "white"
-            text: "Hello World!"
+            text: NotificationCenter.notifTitle
             font.pointSize: 18
             font.family: "Open Sans"
             font.weight: Font.Light
         }
 
+        // Notification Body
         Text {
+            width: parent.width
             anchors {
                 left: parent.left
                 bottom: parent.bottom
                 bottomMargin: 12
             }
 
+            elide: Text.ElideRight
             color: "white"
-            text: "Hello World!"
+            text: NotificationCenter.notifTxtBody
             font.pointSize: 12
             font.family: "Open Sans"
             font.weight: Font.Light
