@@ -11,6 +11,7 @@
       inherit (pkgs)
         tree
         claude-code
+        libnotify
         mkShell
       ;
       default = inputs.self.packages.${system}.mkShell;
@@ -21,6 +22,7 @@
       buildInputs = with packages.x86_64-linux; [
         tree
         claude-code
+        libnotify
       ];
       shellHook = ''
         export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
