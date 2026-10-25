@@ -4,6 +4,7 @@ import qs.Auxiliary
 import Quickshell.Widgets
 import QtQuick.Controls
 import Quickshell.Services.Notifications
+import Quickshell.Widgets
 
 PanelWindow {
     // Background Rectangle
@@ -19,8 +20,8 @@ PanelWindow {
         top: 20
         right: 20
     }
-    implicitHeight: 70
-    implicitWidth: 350
+    implicitHeight: 100
+    implicitWidth: 400
     Item {
         id: wrapperItem
         anchors {
@@ -30,7 +31,7 @@ PanelWindow {
         opacity: 1
         Rectangle {
             id: bgRect
-            color: "#1B1B1B"
+            color: "#1b1b1b"
             state: "IDLE"
             anchors {
                 fill: parent
@@ -56,7 +57,7 @@ PanelWindow {
                     SequentialAnimation {
                         ScriptAction {
                             script: {
-                                console.log("State transition activated");
+                                // console.log("[i] NotificationWindow.qml: State transition activated");
                                 notificationWindow.visible = true;
                             }
                         }
@@ -82,12 +83,31 @@ PanelWindow {
                             script: {
                                 notificationWindow.visible = false;
                                 bgRect.state = "IDLE";
-                                console.log("Going to IDLE state");
+                                // console.log("[i] NotificationWindow.qml: Going to IDLE state");
                             }
                         }
                     }
                 }
             ]
+
+            // Pulsing animation
+            SequentialAnimation {
+                id: pulseNotifWindow
+                running: false
+                ColorAnimation {
+                    target: bgRect
+                    property: "color"
+                    to: "#FFFFFF"
+                    duration: 0
+                }
+                ColorAnimation {
+                    target: bgRect
+                    property: "color"
+                    to: "#1b1b1b"
+                    easing.bezierCurve: [0, 0.98, 0.43, 1]
+                    duration: 400
+                }
+            }
         }
 
         MouseArea {
@@ -98,7 +118,7 @@ PanelWindow {
                 fill: parent
             }
             onClicked: {
-                console.log("dismissButton pressed");
+                console.log("[i] NotificationWindow.qml: dismissButton pressed");
                 bgRect.state = "NOTIFICATION_DISMISSED";
                 currentNotif.dismiss();
             }
@@ -118,12 +138,20 @@ PanelWindow {
 
             Connections {
                 target: NotificationCenter
-                function onNotifReceived() {
-                    // console.log("Pong!", arguments[2]);
+                function onNotifReceived(title: string, body: string, object: Notification): void {
+                    // console.log("[i] NotificationWindow.qml: Pong!", arguments[2]);
                     bgRect.state = "NOTIFICATION_RECEIVED";
-                    notifTitleText.text = arguments[0];
-                    notifTextBody.text = arguments[1];
-                    dismissButton.currentNotif = arguments[2];
+                    notifTitleText.text = title;
+                    notifTextBody.text = body;
+                    dismissButton.currentNotif = object;
+                    appIcon.source = object.appIcon;
+                    console.log("[i] NotificationWindow.qml: Icon received:", object.appIcon);
+
+                    // Trigger Pulse animation if there is already an existing notification
+                    if (bgRect.state == "NOTIFICATION_RECEIVED") {
+                        // console.log("[i] NotificationWindow.qml: Condition hit! Pulsing notif...");
+                        pulseNotifWindow.start();
+                    }
                 }
             }
             // Notification Title
@@ -139,7 +167,7 @@ PanelWindow {
                 opacity: 1
                 text: "Empty"
 
-                font.pointSize: 18
+                font.pointSize: 16
                 font.family: "Open Sans"
                 font.weight: Font.Light
             }
@@ -147,20 +175,44 @@ PanelWindow {
             // Notification Body
             Text {
                 id: notifTextBody
-                width: parent.width
                 anchors {
                     left: parent.left
-                    bottom: parent.bottom
+                    right: parent.right
+                    top: notifTitleText.bottom
                     bottomMargin: 12
                 }
 
                 elide: Text.ElideRight
+                wrapMode: Text.Wrap
+                maximumLineCount: 3
                 color: "white"
                 opacity: 1
                 text: "Empty"
                 font.pointSize: 12
                 font.family: "Open Sans"
                 font.weight: Font.Light
+            }
+        }
+
+        // App Icon
+        Rectangle {
+            id: appIconRect
+            implicitHeight: 50
+            implicitWidth: this.implicitHeight
+            anchors {
+                right: parent.right
+                verticalCenter: parent.verticalCenter
+                rightMargin: 20
+            }
+            radius: 100
+
+            IconImage {
+                id: appIcon
+                anchors {
+                    fill: parent
+                    centerIn: parent
+                }
+                source: ""
             }
         }
     }
