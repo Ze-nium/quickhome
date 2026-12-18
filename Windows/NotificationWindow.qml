@@ -144,14 +144,16 @@ PanelWindow {
                     notifTitleText.text = title;
                     notifTextBody.text = body;
                     dismissButton.currentNotif = object;
-                    appIcon.source = object.appIcon;
-                    console.log("[i] NotificationWindow.qml: Icon received:", object.appIcon);
+                    appIcon.source = Quickshell.iconPath(object.appName.trim().toLowerCase(), true);
+                    console.log("[i] NotificationWindow.qml: Icon at", Quickshell.iconPath(object.appName.toLowerCase(),true))
 
                     // Trigger Pulse animation if there is already an existing notification
                     if (bgRect.state == "NOTIFICATION_RECEIVED") {
                         // console.log("[i] NotificationWindow.qml: Condition hit! Pulsing notif...");
                         pulseNotifWindow.start();
                     }
+
+
                 }
             }
             // Notification Title
@@ -197,8 +199,9 @@ PanelWindow {
         // App Icon
         Rectangle {
             id: appIconRect
-            implicitHeight: 50
+            implicitHeight: 60
             implicitWidth: this.implicitHeight
+            color: "#00000000"
             anchors {
                 right: parent.right
                 verticalCenter: parent.verticalCenter
@@ -208,6 +211,7 @@ PanelWindow {
 
             IconImage {
                 id: appIcon
+                implicitSize: 50
                 anchors {
                     fill: parent
                     centerIn: parent

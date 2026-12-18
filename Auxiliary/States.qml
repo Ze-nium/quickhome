@@ -5,4 +5,6 @@ import Quickshell
 // Singleton for the Dashboard, as Qt does not have closures to expose Dashboard's children to Bar
 Singleton {
     property string shown: "hidden"
+    property int notifExpiry: 5
+    signal updateExpiryTime
 }

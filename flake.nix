@@ -34,6 +34,7 @@
         export CLAUDE_CODE_SUBAGENT_MODEL=deepseek-flash
         export CLAUDE_CODE_EFFORT_LEVEL=max
         export CLAUDE_CODE_AUTO_COMPACT_WINDOW=786432
+        export CLAUDE_CONFIG_DIR="$HOME/.config/claude-code"
         export PS1="\e[0;34m[DEVSHELL]$PS1"
 
         echo -e '\e[0;33mDevShell initalized! Remember to set your Deepseek API key in `\e[0;35mANTHROPIC_AUTH_TOKEN\e[0;37m`'

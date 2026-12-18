@@ -12,8 +12,13 @@ Singleton {
     NotificationServer {
         id: notifServer
         persistenceSupported: true
+        bodySupported: true
+        bodyMarkupSupported: true
+        actionsSupported: true
+        imageSupported: true
+        actionIconsSupported: true
         onNotification: incomingNotif => {
-            console.log("We received a notification!");
+            // console.log("We received a notification!");
             incomingNotif.tracked = true;
             notifSingleton.notifReceived(incomingNotif.appName, incomingNotif.body, incomingNotif);
         // NotificationCenter.notifTitle = incomingNotif.appName;
