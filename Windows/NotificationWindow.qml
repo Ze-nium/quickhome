@@ -112,7 +112,6 @@ PanelWindow {
 
         MouseArea {
             id: dismissButton
-            property Notification currentNotif
             anchors {
                 centerIn: parent
                 fill: parent
@@ -120,19 +119,18 @@ PanelWindow {
             onClicked: {
                 console.log("[i] NotificationWindow.qml: dismissButton pressed");
                 bgRect.state = "NOTIFICATION_DISMISSED";
-                currentNotif.dismiss();
+                States.currentNotif.dismiss();
             }
         }
 
         // Timer for automatically dismissing notifications after a set time
         Timer {
             id: dismissTimer
-            property Notification currentNotif
 
             interval: 5000
             running: false
             repeat: false
-            onTriggered: { currentNotif.expire(); bgRect.state = "NOTIFICATION_DISMISSED"}
+            onTriggered: { States.currentNotif.expire(); bgRect.state = "NOTIFICATION_DISMISSED"}
         }
 
         // Bounding rectangle for the text
@@ -154,8 +152,7 @@ PanelWindow {
                     bgRect.state = "NOTIFICATION_RECEIVED";
                     notifTitleText.text = title;
                     notifTextBody.text = body;
-                    dismissButton.currentNotif = object;
-                    dismissTimer.currentNotif = object;
+                    States.currentNotif = object;
                     dismissTimer.running = true;
 
                     if (object.image) {

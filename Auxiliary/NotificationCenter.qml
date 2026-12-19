@@ -11,12 +11,14 @@ Singleton {
     signal notifReceived(notifTitle: string, notifTxtBody: string, notifObject: Notification)
     NotificationServer {
         id: notifServer
+        // Enabling flags for invoking clients
         persistenceSupported: true
         bodySupported: true
         bodyMarkupSupported: true
         actionsSupported: true
         imageSupported: true
         actionIconsSupported: true
+
         onNotification: incomingNotif => {
             // console.log("We received a notification!");
             incomingNotif.tracked = true;
