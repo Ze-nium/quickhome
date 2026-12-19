@@ -124,6 +124,17 @@ PanelWindow {
             }
         }
 
+        // Timer for automatically dismissing notifications after a set time
+        Timer {
+            id: dismissTimer
+            property Notification currentNotif
+
+            interval: 5000
+            running: false
+            repeat: false
+            onTriggered: { currentNotif.expire(); bgRect.state = "NOTIFICATION_DISMISSED"}
+        }
+
         // Bounding rectangle for the text
         Rectangle {
             id: boundingRect
@@ -144,7 +155,16 @@ PanelWindow {
                     notifTitleText.text = title;
                     notifTextBody.text = body;
                     dismissButton.currentNotif = object;
-                    appIcon.source = Quickshell.iconPath(object.appName.trim().toLowerCase(), true);
+                    dismissTimer.currentNotif = object;
+                    dismissTimer.running = true;
+
+                    if (object.image) {
+                        appImage.source = object.image;
+                        appImage.visible = true
+                    } else {
+                        appIcon.source = Quickshell.iconPath(object.appName.trim().toLowerCase(), true);
+                    }
+                    console.log("[i] NotificationWindow.qml: Image at", object.image)
                     console.log("[i] NotificationWindow.qml: Icon at", Quickshell.iconPath(object.appName.toLowerCase(),true))
 
                     // Trigger Pulse animation if there is already an existing notification
@@ -208,6 +228,22 @@ PanelWindow {
                 rightMargin: 20
             }
             radius: 100
+
+            Image {
+                id: appImage
+                visible: true
+                source: ""
+                width: 50
+                height: 50
+                sourceSize.height: 50
+                sourceSize.width: 50
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                anchors {
+                    fill: parent
+                    centerIn: parent
+                }
+            }
 
             IconImage {
                 id: appIcon
