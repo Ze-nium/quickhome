@@ -173,10 +173,10 @@ PanelWindow {
 
             Connections {
                 target: NotificationCenter
-                function onNotifReceived(title: string, body: string, object: Notification): void {
+                function onNotifReceived(title: string, body: string, object: Notification, summary: string): void {
                     // console.log("[i] NotificationWindow.qml: Pong!", arguments[2]);
                     bgRect.state = "NOTIFICATION_RECEIVED";
-                    notifTitleText.text = title;
+                    notifTitleText.text = `${summary} [${title}]`;
                     notifTextBody.text = body;
                     States.currentNotif = object;
                     dismissTimer.running = true;
