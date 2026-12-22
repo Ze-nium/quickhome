@@ -70,10 +70,6 @@ PanelWindow {
                                     type: Easing.OutQuint
                                 }
                                 from: 400; to: 0;
-                                // path: Path {
-                                //     startX: 100
-                                //     PathLine { relativeX: -100 }
-                                // }
                             }
                             OpacityAnimator {
                                 target: wrapperItem
@@ -145,7 +141,10 @@ PanelWindow {
             onClicked: {
                 console.log("[i] NotificationWindow.qml: dismissButton pressed");
                 bgRect.state = "NOTIFICATION_DISMISSED";
-                States.currentNotif.dismiss();
+                // If notification doesnt exist, don't send the dismiss signal
+                if (!States.currentNotif) {
+                    States.currentNotif.dismiss();
+                }
             }
         }
 
@@ -156,7 +155,12 @@ PanelWindow {
             interval: 5000
             running: false
             repeat: false
-            onTriggered: { States.currentNotif.expire(); bgRect.state = "NOTIFICATION_DISMISSED"}
+            onTriggered: {
+                // Don't expire the notification if it got dismissed already
+                if (!States.currentNotif) {
+                    States.currentNotif.expire();
+                }
+                bgRect.state = "NOTIFICATION_DISMISSED"}
         }
 
         // Bounding rectangle for the text
