@@ -18,7 +18,6 @@ PanelWindow {
     }
     margins {
         top: 20
-        right: 20
     }
     implicitHeight: 100
     implicitWidth: 400
@@ -37,7 +36,8 @@ PanelWindow {
                 fill: parent
                 centerIn: parent
             }
-            radius: 15
+            topLeftRadius: 15
+            bottomLeftRadius: 15
             // State Machine to allow notifications to pop up and disappear upon dismissal
             states: [
                 State {
@@ -61,11 +61,26 @@ PanelWindow {
                                 notificationWindow.visible = true;
                             }
                         }
-                        OpacityAnimator {
-                            target: wrapperItem
-                            from: 0
-                            to: 1
-                            duration: 500
+                        ParallelAnimation {
+                            // New sliding animation
+                            XAnimator {
+                                duration: 500
+                                target: wrapperItem
+                                easing {
+                                    type: Easing.OutQuint
+                                }
+                                from: 400; to: 0;
+                                // path: Path {
+                                //     startX: 100
+                                //     PathLine { relativeX: -100 }
+                                // }
+                            }
+                            OpacityAnimator {
+                                target: wrapperItem
+                                from: 0
+                                to: 1
+                                duration: 500
+                            }
                         }
                     }
                 },
@@ -73,11 +88,22 @@ PanelWindow {
                     from: "NOTIFICATION_RECEIVED"
                     to: "NOTIFICATION_DISMISSED"
                     SequentialAnimation {
-                        OpacityAnimator {
-                            target: wrapperItem
-                            from: 1.0
-                            to: 0.0
-                            duration: 500
+                        // New sliding animation
+                        ParallelAnimation {
+                            XAnimator {
+                                duration: 500
+                                target: wrapperItem
+                                easing {
+                                    type: Easing.OutQuint
+                                }
+                                from: 0; to: 400;
+                            }
+                            OpacityAnimator {
+                                target: wrapperItem
+                                from: 1.0
+                                to: 0.0
+                                duration: 500
+                            }
                         }
                         ScriptAction {
                             script: {

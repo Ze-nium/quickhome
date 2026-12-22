@@ -56,7 +56,6 @@ PanelWindow {
                     }
                     ScriptAction {
                         script: {
-                            console.log("Not running anymore");
                             mainWindow.visible = false;
                         }
                     }
