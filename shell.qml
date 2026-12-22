@@ -11,6 +11,7 @@ import qs.Lockscreen
 ShellRoot {
     readonly property var notifServer: NotificationCenter
     Bar {}
+    Volume {}
     Dashboard {}
     NotificationWindow {}
     LockSurface {

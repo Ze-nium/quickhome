@@ -7,6 +7,10 @@ import Quickshell
 Singleton {
     property string shown: "hidden"
 
+    // // For volume
+    // property real vol: 0
+    // property bool isMuted: false
+
     // States and configuration for notification related code
     property int notifExpiry: 5
     property Notification currentNotif
