@@ -71,6 +71,7 @@ PanelWindow {
             color: "black"
             opacity: 0.5
             radius: 15
+            state: "HIDDEN"
 
             // State Transitions
             states: [
@@ -99,7 +100,13 @@ PanelWindow {
                             easing: Easing.OutCubic
                         }
                         ScriptAction {
-                            script: { delayTimer.running = true; }
+                            script: {
+                                if (delayTimer.running) {
+                                    delayTimer.restart()
+                                } else {
+                                    delayTimer.running = true
+                                }
+                            }
                         }
                     }
                 }
