@@ -12,7 +12,7 @@ ShellRoot {
     readonly property var notifServer: NotificationCenter
     Bar {}
     Volume {}
-    Dashboard {}
+    // Dashboard {}
     NotificationWindow {}
     LockSurface {
         id: locker
