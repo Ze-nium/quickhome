@@ -157,10 +157,27 @@ PanelWindow {
             repeat: false
             onTriggered: {
                 // Don't expire the notification if it got dismissed already
+                expireIndicator.width = 0
                 if (!States.currentNotif) {
                     States.currentNotif.expire();
                 }
                 bgRect.state = "NOTIFICATION_DISMISSED"}
+        }
+
+        // Sliding timer that indicates when the notification will expire
+        Rectangle {
+            id: expireIndicator
+            width: 0
+            implicitHeight: 1
+            anchors {
+                bottom: parent.bottom
+                right: parent.right
+            }
+            Behavior on width {
+                NumberAnimation {
+                    duration: States.notifExpiry * 1000
+                }
+            }
         }
 
         // Bounding rectangle for the text
@@ -184,6 +201,8 @@ PanelWindow {
                     notifTextBody.text = body;
                     States.currentNotif = object;
                     dismissTimer.running = true;
+                    // Trigger the expireIndicator
+                    expireIndicator.width = 385
 
                     if (object.image) {
                         appImage.source = object.image;
@@ -203,6 +222,7 @@ PanelWindow {
 
                 }
             }
+
             // Notification Title
             Text {
                 id: notifTitleText
